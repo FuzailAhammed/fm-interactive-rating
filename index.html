@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="stylesheet" href="index.css">
+
+
+  <title>Frontend Mentor | Interactive rating component</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution {
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .attribution a {
+      color: hsl(228, 45%, 44%);
+    }
+  </style>
+</head>
+
+<body>
+  <main class="main-container">
+    <section class="first-container">
+      <div class="star-container">
+        <img src="images/icon-star.svg" alt="" class="icon-star">
+      </div>
+      <h2 class="que">How did we do?</h2>
+      <p class="que-desc">Please let us know how we did with your support request. All feedback is appreciated
+        to help us improve our offering!</p>
+      <ul class="opt-container">
+        <li class="options">1</li>
+        <li class="options">2</li>
+        <li class="options">3</li>
+        <li class="options">4</li>
+        <li class="options">5</li>
+      </ul>
+      <button class="btn">SUBMIT</button>
+    </section>
+
+    <section class="second-container">
+      <div class="thank-you">
+        <img src="images/illustration-thank-you.svg" alt="" class="thank-you-img">
+      </div>
+      <p class="result">You selected <span id="selected-opt">2</span> out of 5</p>
+      <h2 id="note1">Thank you!</h2>
+      <p id="note2">We appreciate you taking the time to give a rating. If you ever need more support, 
+  don’t hesitate to get in touch!</p>
+    </section>
+
+  </main>
+  <!-- <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+    Coded by <a href="#">Your Name Here</a>.
+  </div> -->
+
+    <script>
+      const firstContainer = document.querySelector(".first-container");
+      const secondContainer = document.querySelector(".second-container");
+      const submit = document.querySelector(".btn");
+      let selectedOpt = ''
+
+
+      document.querySelectorAll(".options").forEach(opt=>{
+        opt.addEventListener('click', ()=>{
+          document.querySelectorAll(".options").forEach(o=>(o.classList.remove('active')))
+          opt.classList.add('active');
+          selectedOpt = document.getElementById('selected-opt');
+          selectedOpt.innerHTML = opt.innerHTML;
+          submit.classList.add('active');
+        })
+      })
+
+      submit.addEventListener('click', ()=>{
+        firstContainer.style.display = "none";
+        secondContainer.style.display = "flex";
+      })
+    </script>
+</body>
+
+</html>
